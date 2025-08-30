@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GSAC - Groupe Scolaire de l'Accompagnement Commune</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f8fb;
+      color: #2c3e50;
+    }
+
+    header {
+      background: #2c3e50;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.2rem;
+    }
+
+    header p {
+      margin: 5px 0 0;
+      font-size: 1.2rem;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #3498db;
+      padding: 10px;
+    }
+
+    nav button {
+      background: #fff;
+      border: none;
+      padding: 10px 20px;
+      margin: 0 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    nav button:hover {
+      background: #2c3e50;
+      color: #fff;
+    }
+
+    section {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    section img {
+      max-width: 100%;
+      border-radius: 10px;
+      margin: 20px 0;
+    }
+
+    .interactive {
+      background: #ecf0f1;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 20px;
+    }
+
+    .faq {
+      margin-top: 20px;
+    }
+
+    .faq-item {
+      background: #f8f9fa;
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .faq-item p {
+      display: none;
+      margin-top: 8px;
+    }
+
+    footer {
+      background: #2c3e50;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>GSAC</h1>
+    <p>Groupe Scolaire de l'Accompagnement Commune</p>
+  </header>
+
+  <nav>
+    <button onclick="showSection('vision')">Notre Vision</button>
+    <button onclick="showSection('methodes')">Méthodes</button>
+    <button onclick="showSection('ia')">IA & Innovation</button>
+    <button onclick="showSection('faq')">FAQ</button>
+  </nav>
+
+  <!-- Section Vision -->
+  <section id="vision">
+    <h2>Notre Vision</h2>
+    <p>
+      Individuellement, l’être humain est limité dans la chaîne alimentaire, mais collectivement il est une civilisation.
+      Chez GSAC, nous croyons que chaque élève doit avoir les mêmes chances de réussite.
+      Nous promouvons un modèle basé sur la *solidarité scolaire* et la *collaboration commune*.
+    </p>
+    <img src="gsac_image.jpg" alt="Illustration GSAC">
+  </section>
+
+  <!-- Section Méthodes -->
+  <section id="methodes" style="display:none;">
+    <h2>Nos Méthodes</h2>
+    <ul>
+      <li>Apprentissage collectif : entraide entre étudiants.</li>
+      <li>Groupes de travail dynamiques.</li>
+      <li>Accompagnement personnalisé avec outils numériques.</li>
+      <li>Encouragement à la recherche et à l’analyse critique.</li>
+    </ul>
+    <div class="interactive">
+      <h3>📊 Exemple interactif :</h3>
+      <p>Choisis ton mode préféré d’apprentissage :</p>
+      <select onchange="updateChoice(this.value)">
+        <option value="">-- Choisis --</option>
+        <option value="collaboratif">Apprentissage collaboratif</option>
+        <option value="numerique">Outils numériques</option>
+        <option value="recherche">Recherche et innovation</option>
+      </select>
+      <p id="choiceResult"></p>
+    </div>
+  </section>
+
+  <!-- Section IA -->
+  <section id="ia" style="display:none;">
+    <h2>IA & Innovation</h2>
+    <p>
+      Aujourd’hui, les nouvelles technologies comme l’Intelligence Artificielle permettent de personnaliser l’apprentissage,
+      proposer des quiz adaptés et guider les élèves dans leur progression.
+    </p>
+    <div class="interactive">
+      <h3>🤖 Mini-Quiz IA</h3>
+      <p>Selon GSAC, pourquoi l’accompagnement collectif est-il plus efficace ?</p>
+      <button onclick="quizAnswer('a')">Parce qu’un prof sait tout</button>
+      <button onclick="quizAnswer('b')">Parce qu’on apprend mieux entre amis</button>
+      <button onclick="quizAnswer('c')">Parce que l’IA remplace les élèves</button>
+      <p id="quizResult"></p>
+    </div>
+  </section>
+
+  <!-- Section FAQ -->
+  <section id="faq" style="display:none;">
+    <h2>FAQ - Questions fréquentes</h2>
+    <div class="faq">
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <strong>Pourquoi GSAC a été créé ?</strong>
+        <p>Pour offrir à tous les élèves les mêmes opportunités de réussite scolaire.</p>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <strong>Quelle est la différence avec un cours particulier ?</strong>
+        <p>Chez GSAC, on mise sur la force du collectif plutôt que sur l’accompagnement extérieur.</p>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <strong>L’IA remplace-t-elle les professeurs ?</strong>
+        <p>Non, l’IA est un outil d’accompagnement, pas un remplacement.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 GSAC - Groupe Scolaire de l'Accompagnement Commune</p>
+  </footer>
+
+  <script>
+    function showSection(id) {
+      document.querySelectorAll("section").forEach(s => s.style.display = "none");
+      document.getElementById(id).style.display = "block";
+    }
+
+    function updateChoice(choice) {
+      let result = document.getElementById("choiceResult");
+      if(choice === "collaboratif") {
+        result.innerText = "✅ Très bon choix ! L’entraide est la base du GSAC.";
+      } else if(choice === "numerique") {
+        result.innerText = "💻 Super ! Le numérique rend l’apprentissage plus accessible.";
+      } else if(choice === "recherche") {
+        result.innerText = "🔬 Excellent ! La recherche stimule la curiosité.";
+      } else {
+        result.innerText = "";
+      }
+    }
+
+    function quizAnswer(answer) {
+      let result = document.getElementById("quizResult");
+      if(answer === "b") {
+        result.innerText = "✅ Correct ! On apprend souvent mieux entre pairs.";
+      } else {
+        result.innerText = "❌ Mauvaise réponse. Essaie encore !";
+      }
+    }
+
+    function toggleFaq(element) {
+      let p = element.querySelector("p");
+      p.style.display = (p.style.display === "block") ? "none" : "block";
+    }
+  </script>
+</body>
+</html>
